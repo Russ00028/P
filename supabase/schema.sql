@@ -44,6 +44,49 @@ create table if not exists public.app_settings (
     updated_at timestamptz not null default now()
 );
 
+alter table public.profiles
+    add column if not exists username text;
+
+alter table public.leave_requests
+    add column if not exists username text;
+
+update public.profiles
+set username = lower(trim(split_part(email, '@', 1)))
+where username is null or btrim(username) = '';
+
+do $$
+begin
+    if exists (
+        select 1
+        from public.profiles
+        where username is null or btrim(username) = ''
+    ) then
+        raise exception 'Could not create usernames for every profile; check that each profile has an email address.';
+    end if;
+
+    if exists (
+        select lower(username)
+        from public.profiles
+        group by lower(username)
+        having count(*) > 1
+    ) then
+        raise exception 'Multiple profiles map to the same username; assign unique usernames before continuing.';
+    end if;
+end;
+$$;
+
+alter table public.profiles
+    alter column username set not null;
+
+create unique index if not exists profiles_username_key
+    on public.profiles (username);
+
+update public.leave_requests request
+set username = profile.username
+from public.profiles profile
+where request.user_id = profile.id
+  and (request.username is null or btrim(request.username) = '');
+
 create or replace function public.current_profile_role()
 returns text
 language sql
