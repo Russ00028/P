@@ -50,6 +50,10 @@ alter table public.profiles
 alter table public.leave_requests
     add column if not exists username text;
 
+alter table public.leave_requests
+    add column if not exists processed_by uuid
+    references public.profiles (id) on delete set null;
+
 update public.profiles
 set username = lower(trim(split_part(email, '@', 1)))
 where username is null or btrim(username) = '';

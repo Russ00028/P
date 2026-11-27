@@ -12,7 +12,7 @@ Keep the Supabase **Email** auth provider enabled. Email remains on employee acc
 
 In Supabase, open **SQL Editor**, paste the complete contents of [`../supabase/schema.sql`](../supabase/schema.sql), and run it. The script creates profile, leave-request, and settings tables, signup triggers, and row-level security policies.
 
-Do not disable row-level security. The browser never receives a service-role key. If you already ran an earlier version, run the current file again. It adds the username column to existing profile/request tables and backfills profile usernames from email addresses. If existing email prefixes are duplicated, assign unique usernames before rerunning the script.
+Do not disable row-level security. The browser never receives a service-role key. If you already ran an earlier version, run the current file again. It adds the username and processed-by columns to existing profile/request tables and backfills profile usernames from email addresses. If existing email prefixes are duplicated, assign unique usernames before rerunning the script.
 
 ## 3. Create the first administrator
 
