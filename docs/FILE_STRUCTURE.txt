@@ -1,0 +1,15 @@
+LEAVE MANAGEMENT PROJECT
+
+pages/                  HTML page sources
+assets/css/             Stylesheets
+assets/js/              Database, authentication, and page JavaScript
+supabase/schema.sql     Supabase tables, triggers, and row-level security
+supabase/functions/     Username login and admin-only account creation
+google-apps-script/     Protected writer for the LeaveRequests sheet tab
+scripts/                Build, local preview server, and site checks
+docs/                   Setup, migration, and deployment guides
+tests/                  Manual role and account smoke-test steps
+.github/workflows/      GitHub Pages deployment workflow
+
+The build copies pages/*.html to dist/ root and assets/ to dist/assets/.
+GitHub Pages publishes dist/ so public page routes stay at the root.

@@ -1,22 +1,15 @@
 {
-  "name": "p",
-  "version": "1.0.0",
-  "description": "Leave dashboard",
-  "main": "script.js",
+  "name": "leave-management-supabase",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Static leave management app using Supabase Auth and Postgres",
   "scripts": {
-    "build": "node ./scripts/build-dist.js",
-    "start": "npx http-server -p 5000",
-    "test:e2e": "echo \"Run Playwright tests manually\""
+    "build": "node scripts/build-site.js",
+    "start": "npm run build && node scripts/serve.js",
+    "test": "npm run build && node scripts/check-site.js && node --test tests/google-apps-script.test.cjs"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "dependencies": {
-    "firebase": "^12.4.0",
-    "firebase-admin": "^13.5.0",
-    "googleapis": "^162.0.0"
-  },
-  "devDependencies": {
-    "@playwright/test": "^1.56.1"
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
   }
 }

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Settings - Leave Management</title>
+    <link rel="stylesheet" href="assets/css/settings.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>⚙️ System Settings</h1>
+            <div class="header-actions">
+                <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>
+                <div class="dropdown-menu" id="dropdownMenu">
+                    <button class="menu-item" onclick="goToSettings()">
+                        <span class="menu-icon">⚙️</span>
+                        Settings
+                    </button>
+                    <button class="menu-item" onclick="goToAdmin()">
+                        <span class="menu-icon">📊</span>
+                        Leave Panel
+                    </button>
+                    <button class="menu-item" onclick="goToDashboard()">
+                        <span class="menu-icon">🏠</span>
+                        Dashboard
+                    </button>
+                    <button class="menu-item" onclick="goToLeaveForm()">
+                        <span class="menu-icon">📝</span>
+                        Leave Form
+                    </button>
+                    <button class="menu-item" onclick="viewProfile()">
+                        <span class="menu-icon">👤</span>
+                        Profile
+                    </button>
+                    <button class="menu-item" onclick="logout()">
+                        <span class="menu-icon">🚪</span>
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supabase connection -->
+        <div class="settings-section">
+            <h2>Database Connection</h2>
+            <div class="card">
+                <div class="connection-status" id="connectionStatus">
+                    <span class="status-indicator" id="statusIndicator"></span>
+                    <span id="statusText">Checking...</span>
+                </div>
+                <p>App data is shared through your configured Supabase project. Access is enforced by database row-level security.</p>
+            </div>
+        </div>
+
+        <!-- Leave Types Configuration -->
+        <div class="settings-section">
+            <h2>📋 Leave Types Configuration</h2>
+            <div class="card">
+                <p class="section-description">Configure leave types, allocations, and policies for the team.</p>
+
+                <div class="leave-types-list" id="leaveTypesList">
+                    <!-- Leave types will be loaded here -->
+                </div>
+
+                <button class="btn btn-success" onclick="addNewLeaveType()">
+                    ➕ Add New Leave Type
+                </button>
+            </div>
+        </div>
+
+        <!-- Company Settings -->
+        <div class="settings-section">
+            <h2>🏢 Company Settings</h2>
+            <div class="card">
+                <div class="form-group">
+                    <label for="companyName">Company Name</label>
+                    <input type="text" id="companyName" placeholder="Your Company Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="fiscalYearStart">Fiscal Year Start</label>
+                    <select id="fiscalYearStart">
+                        <option value="01">January</option>
+                        <option value="02">February</option>
+                        <option value="03">March</option>
+                        <option value="04">April</option>
+                        <option value="05">May</option>
+                        <option value="06">June</option>
+                        <option value="07">July</option>
+                        <option value="08">August</option>
+                        <option value="09">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="workingDays">Working Days Per Week</label>
+                    <input type="number" id="workingDays" min="1" max="7" value="5">
+                </div>
+
+                <button class="btn btn-primary" onclick="saveCompanySettings()">
+                    💾 Save Company Settings
+                </button>
+            </div>
+        </div>
+
+        <!-- Departments Management -->
+        <div class="settings-section">
+            <h2>🏢 Departments</h2>
+            <div class="card">
+                <div class="departments-list" id="departmentsList">
+                    <!-- Departments will be loaded here -->
+                </div>
+
+                <div class="form-group">
+                    <label for="newDepartment">Add New Department</label>
+                    <div class="input-with-button">
+                        <input type="text" id="newDepartment" placeholder="Department Name">
+                        <button class="btn btn-success" onclick="addDepartment()">➕ Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backup & Export -->
+        <div class="settings-section">
+            <h2>💾 Backup & Export</h2>
+            <div class="card">
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="exportDatabase()">
+                        📥 Export Database
+                    </button>
+                    <button class="btn btn-primary" onclick="importDatabase()">
+                        📤 Import Database
+                    </button>
+                    <button class="btn btn-secondary" onclick="exportToJSON()">
+                        📄 Export to JSON
+                    </button>
+                    <button class="btn btn-warning" onclick="clearAllData()">
+                        🗑️ Clear Requests and Settings
+                    </button>
+                </div>
+                <input type="file" id="importFileInput" accept=".json" style="display: none;">
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div class="settings-section">
+            <h2>ℹ️ System Information</h2>
+            <div class="card">
+                <div class="system-info">
+                    <div class="info-row">
+                        <span class="info-label">Version:</span>
+                        <span class="info-value">2.0.0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Database Size:</span>
+                        <span class="info-value" id="dbSize">Calculating...</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Total Users:</span>
+                        <span class="info-value" id="totalUsers">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Total Leave Requests:</span>
+                        <span class="info-value" id="totalRequests">0</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Last Backup:</span>
+                        <span class="info-value" id="lastBackup">Never</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Leave Type Modal -->
+    <div id="leaveTypeModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeLeaveTypeModal()">&times;</span>
+            <h2 id="modalTitle">Add Leave Type</h2>
+
+            <div class="form-group">
+                <label for="leaveTypeName">Leave Type Name *</label>
+                <input type="text" id="leaveTypeName" placeholder="e.g., Vacation Leave">
+            </div>
+
+            <div class="form-group">
+                <label for="leaveTypeCode">Short Code *</label>
+                <input type="text" id="leaveTypeCode" placeholder="e.g., VL" maxlength="3">
+            </div>
+
+            <div class="form-group">
+                <label for="annualAllocation">Annual Allocation (days) *</label>
+                <input type="number" id="annualAllocation" min="0" value="15">
+            </div>
+
+            <div class="form-group">
+                <label for="carryOver">Carry Over to Next Year</label>
+                <select id="carryOver">
+                    <option value="true">Yes</option>
+                    <option value="false">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="maxCarryOver">Max Carry Over (days)</label>
+                <input type="number" id="maxCarryOver" min="0" value="5">
+            </div>
+
+            <div class="form-group">
+                <label for="requiresDocument">Requires Document</label>
+                <select id="requiresDocument">
+                    <option value="false">No</option>
+                    <option value="true">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="leaveTypeColor">Color Code</label>
+                <input type="color" id="leaveTypeColor" value="#3498db">
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="saveLeaveType()">💾 Save</button>
+                <button class="btn btn-secondary" onclick="closeLeaveTypeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="notification" class="notification"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-config.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/settings.js"></script>
+</body>
+</html>

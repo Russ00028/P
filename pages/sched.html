@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Schedule - Leave Management</title>
+    <link rel="stylesheet" href="assets/css/schedule.css">
+</head>
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Team Schedule</h1>
+            <div class="header-actions">
+                <button class="menu-btn" onclick="toggleMenu()">Menu</button>
+                <nav class="dropdown-menu" id="dropdownMenu" aria-label="Main menu">
+                    <a class="menu-item" href="index.html">Dashboard</a>
+                    <a class="menu-item" href="admin.html">Leave Requests</a>
+                    <a class="menu-item" href="leaveform.html">Leave Form</a>
+                    <a class="menu-item" href="profile.html">Profile</a>
+                    <button class="menu-item" onclick="logout()">Log out</button>
+                </nav>
+            </div>
+        </header>
+        <button onclick="refreshSchedule()" class="refresh-btn" type="button">Refresh Schedule</button>
+        <p id="scheduleStatus" role="status"></p>
+        <div id="scheduleDisplay"></div>
+    </main>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="assets/js/supabase-config.js"></script>
+    <script src="assets/js/utils.js"></script>
+    <script src="assets/js/db.js"></script>
+    <script src="assets/js/auth.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/schedule.js"></script>
+</body>
+</html>
